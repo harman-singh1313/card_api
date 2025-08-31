@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        #main_table>div {
+            margin-bottom: 20px;
+            width: 300px;
+            box-shadow: 0 0 5px rgb(181, 181, 181);
+            padding: 10px;
+            border-radius: 10px;
+            background-color: rgb(245, 244, 242);
+        }
+
+        #main_table {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+
+        }
+
+        button {
+            padding: 10px 29px;
+            box-shadow: 0 0 5px rgb(156, 156, 156);
+            border: none;
+            border-radius: 10px;
+
+        }
+
+        img {    
+            height: 320px;
+
+        }
+
+        h1 {
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div id="main_table">
+
+    </div>
+
+    <button id="newbtn">Next</button>
+
+    <script>
+        let btn = document.getElementById("newbtn");
+        let n1 = 8;
+
+        function fetchAll_data() {
+
+
+            fetch(`https://dragonball-api.com/api/characters?limit=${n1}&page=1`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`http error ${response.status}`)
+                    }
+                    return response.json();
+                    // console.log(response)
+                })
+
+                .then(data => {
+                    // console.log(data)
+
+                    let allRows = "";
+                    for (let singleRecord of data.items) {
+                        console.log(singleRecord)
+                        allRows += ` 
+                   <div>
+                            <div>
+                                    <img src="${singleRecord.image}" alt="">
+                           </div>
+                           <div>
+                                    <h1>Id:- ${singleRecord.id}</h1>
+                                    <h1>Name:- ${singleRecord.name}</h1>
+                                    <h1>Ki:- ${singleRecord.ki}</h1>
+                                    <h1>MaxKi:- ${singleRecord.maxKi}</h1>
+                                    <h1>Gender:- ${singleRecord.gender}</h1>
+
+                            </div>
+                         </div> `
+                    }
+                    document.getElementById("main_table").innerHTML = allRows
+
+
+                })
+
+                .catch(error => console.error("Fetch error:", error));
+        }
+
+        fetchAll_data();
+
+        btn.addEventListener("click", () => {
+            n1 = n1 + 8;
+            fetchAll_data()
+
+        });
+
+    </script>
+
+</body>
+
+</html>
